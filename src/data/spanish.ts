@@ -1,4 +1,5 @@
 export const spanish: Record<string, string> = {
+  'ICE institutional logo': 'Logotipo institucional del ICE',
   'Skip to content': 'Saltar al contenido', 'Pablo Valenciano home': 'Inicio de Pablo Valenciano', 'Main navigation': 'Navegación principal',
   'Work': 'Proyectos', 'Experience': 'Experiencia', 'Expertise': 'Habilidades', 'About': 'Sobre mí', 'Contact': 'Contacto',
   'Open navigation': 'Abrir navegación', 'Close navigation': 'Cerrar navegación', 'Mobile navigation': 'Navegación móvil',
