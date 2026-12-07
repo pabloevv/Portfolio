@@ -1,6 +1,7 @@
 export const profile = {
   name: 'Pablo Enrique Valenciano Vargas',
   email: 'upabloevv@gmail.com', phone: '+506 8560 7619',
+  whatsapp: 'https://wa.me/50685607619',
   location: 'Moravia, San José, Costa Rica',
   github: 'https://github.com/pabloevv', linkedin: 'https://linkedin.com/in/tipablovalenciano',
   summary: 'Computer Engineering graduate combining enterprise data engineering with hands-on development of document-grounded AI platforms. I connect reliable data, useful APIs and thoughtful interfaces.',
