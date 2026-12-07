@@ -6,7 +6,7 @@ import { existsSync } from 'node:fs';
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   const base = process.env.VITE_BASE_PATH || env.VITE_BASE_PATH || '/';
-  const siteUrl = (process.env.VITE_SITE_URL || env.VITE_SITE_URL || 'https://pabloevv.github.io/Portfolio').replace(/\/$/, '');
+  const siteUrl = (process.env.VITE_SITE_URL || env.VITE_SITE_URL || process.env.URL || 'https://pabloevv.github.io/Portfolio').replace(/\/$/, '');
   return {
     base,
     define: { __CV_AVAILABLE__: JSON.stringify(existsSync('public/cv/Pablo_Valenciano_CV.pdf')) },

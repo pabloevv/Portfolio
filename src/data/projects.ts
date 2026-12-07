@@ -2,7 +2,7 @@ import type { Project } from '../types';
 
 export const projects: Project[] = [
   {
-    id: 'openlm', name: 'OpenLM', kicker: 'Document intelligence', category: 'Applied AI', repo: 'v2Proyecto_final', private: false, status: 'Co-developed · Flagship',
+    id: 'openlm', name: 'OpenLM', kicker: 'Document intelligence', category: 'Applied AI', repo: 'v2Proyecto_final', status: 'Co-developed · Flagship',
     summary: 'From scattered documents to answers you can trace.',
     problem: 'Teams need to ask questions across mixed document formats and inspect the passages behind an answer.',
     architecture: 'A React notebook workspace connects to an Express and TypeScript API. Extractors preserve document locations, then chunk content for local BM25 retrieval. Optional embeddings rescue weak lexical matches before context is sent to NVIDIA NIM. Responses carry document, page, and passage references.',
@@ -18,7 +18,7 @@ export const projects: Project[] = [
     limitation: 'Local JSON and disk storage. Positive-match and summary fallbacks can pass below the configured relevance threshold. Context checks reduce unsupported generation; they do not guarantee factual accuracy or prompt-injection resistance.',
   },
   {
-    id: 'pulso', name: 'Pulso Training', kicker: 'Relational application design', category: 'Full-stack', repo: 'APP-GYM', private: true, status: 'Independent backend',
+    id: 'pulso', name: 'Pulso Training', kicker: 'Relational application design', category: 'Full-stack', repo: 'APP-GYM', status: 'Independent backend',
     summary: 'Training plans and progress with a proper data foundation.',
     problem: 'Training history needs to stay consistent across routines, individual exercise sets and separate user accounts.',
     architecture: 'An independent Express API persists users, sessions, plans and per-set records in PostgreSQL. A compatible JSON projection supports application state while relational tables preserve training history. Shared physical profile data is reused by the nutrition module.',
@@ -33,7 +33,7 @@ export const projects: Project[] = [
     limitation: 'Authentication requires PostgreSQL. Test suites are present in the repository; they were not executed as part of this portfolio audit. No health or outcome claims are made.',
   },
   {
-    id: 'corazon', name: 'Corazón Moraviano', kicker: 'A platform for a local club', category: 'Full-stack', repo: 'corazon-moraviano-web', private: true, status: 'Deployed club platform',
+    id: 'corazon', name: 'Corazón Moraviano', kicker: 'A platform for a local club', category: 'Full-stack', repo: 'corazon-moraviano-web', status: 'Deployed club platform',
     summary: 'Public club information. Carefully controlled publishing.',
     problem: 'A volleyball club needs current schedules and content that staff can publish without giving every registered account editing access.',
     architecture: 'A React and TypeScript frontend uses Supabase authentication, PostgreSQL row-level security and media storage. Administrator approval controls editing. Browser OCR extracts schedule cells into a reviewable draft with confidence and source evidence.',
@@ -50,7 +50,7 @@ export const projects: Project[] = [
     limitation: 'OCR output requires staff review. The deployment URL is documented in the repository; availability and production usage metrics were not audited.',
   },
   {
-    id: 'nebula', name: 'Nébula Reservas', kicker: 'Scheduling domain logic', category: 'Full-stack', repo: 'AAA-ScheduleSaaS', private: true, status: 'Functional beta · In-memory API',
+    id: 'nebula', name: 'Nébula Reservas', kicker: 'Scheduling domain logic', category: 'Full-stack', repo: 'AAA-ScheduleSaaS', status: 'Functional beta · In-memory API',
     summary: 'Scheduling that understands people, time and constraints.',
     problem: 'Local businesses need bookings that account for employee skills, shifts, breaks, absences and existing appointments.',
     architecture: 'A React interface calls a TypeScript domain layer backed by a replaceable in-memory repository. Availability evaluates staff eligibility and assigns by current workload. A Prisma schema describes a future PostgreSQL store with tenant-scoped composite relations.',
@@ -66,7 +66,7 @@ export const projects: Project[] = [
     limitation: 'A functional beta with in-memory persistence and demo authentication. The Prisma model represents planned database persistence, not a deployed multi-tenant production database.',
   },
   {
-    id: 'mcp', name: 'Packet Tracer MCP Bridge', kicker: 'Tools for network automation', category: 'Developer tools', repo: 'V3EXTENSION-MCP-FOR-PACKET-TRACER-MCPCREATION-CLAUDE-OR-CODEX', private: true, status: 'Integration prototype · V3',
+    id: 'mcp', name: 'Packet Tracer MCP Bridge', kicker: 'Tools for network automation', category: 'Developer tools', repo: 'V3EXTENSION-MCP-FOR-PACKET-TRACER-MCPCREATION-CLAUDE-OR-CODEX', status: 'Integration prototype · V3',
     summary: 'A structured bridge between AI tools and network labs.',
     problem: 'Network automation needs explicit operations and inspectable results when connecting an MCP client to Packet Tracer.',
     architecture: 'A Python stdio MCP server exposes structured network tools. A threaded HTTP bridge queues operations for a JavaScript Packet Tracer extension, correlates results by operation ID, and handles timeouts. Catalogs describe supported devices, ports, cables and modules.',

@@ -16,6 +16,8 @@ Validated on 7 December 2026 with Node 22.19.0.
 
 ## Verification limits
 
+Update: the English/Spanish switch, stored language preference, translated project architecture/evidence, filters, retrieval scenario, SVG plus markup and removal of privacy labels also passed React interaction checks in jsdom. Native dialog methods were emulated, so this does not verify browser focus behavior or visual layout.
+
 The browser controller returned no available browsers; creating an in-app tab failed with `Browser is not available: iab`. The native browser fallback returned `Computer Use native pipe is unavailable`. Therefore visual rendering of the complete page, mobile layout, real-browser keyboard flows, persisted theme behavior, runtime console checks and Lighthouse scores were not measured. The included CSS and native dialog implement those requirements, but browser QA remains necessary before a public release.
 
 No CV PDF was supplied. Download controls intentionally show an email request fallback. Add the approved file at `public/cv/Pablo_Valenciano_CV.pdf` and rebuild to enable downloads.

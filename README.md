@@ -27,7 +27,9 @@ The lockfile pins installed dependency versions. React is 19.3.1 and Vite is 8.4
 - `src/components/ProjectDetail.tsx`: lazy-loaded native dialog with modal focus containment, Escape handling and focus restoration.
 - `src/hooks/useTheme.ts`: OS theme preference and persistent user override; storage failures do not prevent switching.
 
-The five featured projects are OpenLM, Pulso Training, Corazón Moraviano, Nébula Reservas and Packet Tracer MCP Bridge V3. Private repositories are labeled. ICE experience uses supplied professional information and does not expose internal code.
+The five featured projects are OpenLM, Pulso Training, Corazón Moraviano, Nébula Reservas and Packet Tracer MCP Bridge V3. All five repositories were confirmed public on 7 December 2026. ICE experience uses supplied professional information and does not expose internal code.
+
+The navigation includes an English/Spanish toggle. It translates all sections and project case studies locally, remembers the choice in `localStorage`, and updates the document language and title. Translation copy is in `src/data/spanish.ts`. No translation service or API is required.
 
 ## CV
 
@@ -37,7 +39,7 @@ Place your approved PDF at `public/cv/Pablo_Valenciano_CV.pdf`, then rebuild. Do
 
 1. Import this source repository into Netlify.
 2. `netlify.toml` supplies `npm run build`, `dist`, Node 22, security headers and immutable asset caching.
-3. Set `VITE_SITE_URL` to the final Netlify/custom-domain URL (without a trailing slash). This sets canonical, Open Graph, Twitter and JSON-LD URLs at build time.
+3. Netlify's `URL` environment variable automatically supplies the production URL for canonical, Open Graph, Twitter and JSON-LD metadata. Optionally set `VITE_SITE_URL` to override it with a custom-domain URL (without a trailing slash).
 4. Keep `VITE_BASE_PATH=/` and deploy.
 
 `public/_redirects` provides the requested SPA fallback. The app uses section anchors rather than client-side route paths, so GitHub Pages needs no route fallback or `404.html`.
@@ -46,7 +48,7 @@ Place your approved PDF at `public/cv/Pablo_Valenciano_CV.pdf`, then rebuild. Do
 
 1. Commit these files to a GitHub repository with a `main` branch.
 2. In repository Settings → Pages, choose **GitHub Actions** as the source.
-3. Push to `main` or run the included workflow manually.
+3. Run the included workflow manually. Netlify is the primary deployment target, so the optional Pages workflow does not run automatically on every push.
 
 The workflow uses the official configure/upload/deploy Pages actions. `configure-pages` supplies the base path and public URL to the build, including custom domains. Assets and CV downloads therefore work under `/Portfolio/`, another repository name, or `/`.
 
@@ -68,4 +70,4 @@ Lighthouse 95+ is a target, not a measured result. Browser preview and native br
 
 Social sharing uses `public/social-card.png` (1200×630), generated from the same identity and palette. `scripts/create-social-card.ps1` regenerates it on Windows using System.Drawing.
 
-The GitHub Pages workflow deploys this portfolio from `main`. If automatic Pages enablement is denied by GitHub, choose GitHub Actions in repository Settings → Pages and rerun the workflow.
+The optional GitHub Pages workflow deploys this portfolio from `main`. If automatic Pages enablement is denied by GitHub, choose GitHub Actions in repository Settings → Pages and rerun the workflow.

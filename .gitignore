@@ -5,3 +5,5 @@ dist/
 *.local
 qa-output/
 REPOSITORY_CURATION_PRIVATE.md
+.netlify/
+projects/
