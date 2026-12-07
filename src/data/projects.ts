@@ -1,0 +1,85 @@
+import type { Project } from '../types';
+
+export const projects: Project[] = [
+  {
+    id: 'openlm', name: 'OpenLM', kicker: 'Document intelligence', category: 'Applied AI', repo: 'v2Proyecto_final', private: false, status: 'Co-developed · Flagship',
+    summary: 'From scattered documents to answers you can trace.',
+    problem: 'Teams need to ask questions across mixed document formats and inspect the passages behind an answer.',
+    architecture: 'A React notebook workspace connects to an Express and TypeScript API. Extractors preserve document locations, then chunk content for local BM25 retrieval. Optional embeddings rescue weak lexical matches before context is sent to NVIDIA NIM. Responses carry document, page, and passage references.',
+    highlights: ['PDF, DOCX, XLSX, text, URL and image OCR ingestion', 'Keyword-first retrieval with optional semantic score fusion', 'Neighbor expansion and page merging preserve adjacent context', 'Structured answers, blocked responses and inspectable citations'],
+    stack: ['React', 'TypeScript', 'Express', 'NVIDIA NIM', 'BM25', 'Tesseract.js'],
+    flow: ['Ingest sources', 'Extract + chunk', 'Rank passages', 'Check context', 'NIM + citations'],
+    evidence: [
+      { label: 'Ask orchestration', path: 'OpenLM-be/src/services/ask-service.ts', note: 'Keyword coverage controls semantic retrieval; neighboring chunks are expanded and merged by page.' },
+      { label: 'Retrieval engine', path: 'OpenLM-be/src/services/retriever.ts', note: 'BM25 lexical scoring, cosine similarity, score fusion and summary fallback.' },
+      { label: 'Format extraction', path: 'OpenLM-be/src/services/document-extractor.ts', note: 'Format-specific extraction behind one ingestion service.' },
+      { label: 'Backend dependencies', path: 'OpenLM-be/package.json', note: 'Express, PDF.js, Mammoth, XLSX and Tesseract.js.' },
+    ],
+    limitation: 'Local JSON and disk storage. Positive-match and summary fallbacks can pass below the configured relevance threshold. Context checks reduce unsupported generation; they do not guarantee factual accuracy or prompt-injection resistance.',
+  },
+  {
+    id: 'pulso', name: 'Pulso Training', kicker: 'Relational application design', category: 'Full-stack', repo: 'APP-GYM', private: true, status: 'Independent backend',
+    summary: 'Training plans and progress with a proper data foundation.',
+    problem: 'Training history needs to stay consistent across routines, individual exercise sets and separate user accounts.',
+    architecture: 'An independent Express API persists users, sessions, plans and per-set records in PostgreSQL. A compatible JSON projection supports application state while relational tables preserve training history. Shared physical profile data is reused by the nutrition module.',
+    highlights: ['Account-specific routines and progress', 'Scrypt password hashing and hashed session tokens', 'HttpOnly, SameSite cookies and role checks', 'OpenAPI contract plus unit and database integration test suites'],
+    stack: ['Node.js', 'Express', 'PostgreSQL', 'REST', 'OpenAPI', 'Docker'],
+    flow: ['User session', 'Express API', 'Role + scope', 'PostgreSQL', 'Training history'],
+    evidence: [
+      { label: 'Backend architecture', path: 'APP-GYM-BE/README.md', note: 'Independent API, per-user state, relational storage and database test instructions.' },
+      { label: 'Authentication service', path: 'APP-GYM-BE/src/services/auth.service.js', note: 'Scrypt, timing-safe verification, hashed tokens and session cookies.' },
+      { label: 'API dependencies', path: 'APP-GYM-BE/package.json', note: 'Express and pg; Node test runner for automated checks.' },
+    ],
+    limitation: 'Authentication requires PostgreSQL. Test suites are present in the repository; they were not executed as part of this portfolio audit. No health or outcome claims are made.',
+  },
+  {
+    id: 'corazon', name: 'Corazón Moraviano', kicker: 'A platform for a local club', category: 'Full-stack', repo: 'corazon-moraviano-web', private: true, status: 'Deployed club platform',
+    summary: 'Public club information. Carefully controlled publishing.',
+    problem: 'A volleyball club needs current schedules and content that staff can publish without giving every registered account editing access.',
+    architecture: 'A React and TypeScript frontend uses Supabase authentication, PostgreSQL row-level security and media storage. Administrator approval controls editing. Browser OCR extracts schedule cells into a reviewable draft with confidence and source evidence.',
+    highlights: ['Database-enforced row-level access policies', 'Administrator approval and protected owner access', 'OCR schedule imports with explicit review states', 'Public pages show published information and honest empty states'],
+    stack: ['React', 'TypeScript', 'Supabase', 'PostgreSQL', 'OCR', 'Netlify'],
+    flow: ['Schedule image', 'Local OCR', 'Staff review', 'RLS + database', 'Public calendar'],
+    demo: 'https://corazon-moraviano.netlify.app/',
+    evidence: [
+      { label: 'Delivery and architecture', path: 'README.md', note: 'Public/admin flows, RLS setup, media policy and documented Netlify deployment.' },
+      { label: 'OCR parser', path: 'src/lib/ocr/parser.ts', note: 'Cell evidence, date and time parsing, confidence values and review warnings.' },
+      { label: 'Owner protection', path: 'supabase/migrations/202609280003_protect_owner.sql', note: 'Database function checks administrator access and protects the original owner.' },
+      { label: 'Dependencies', path: 'package.json', note: 'React, TypeScript, Supabase client and Tesseract.js.' },
+    ],
+    limitation: 'OCR output requires staff review. The deployment URL is documented in the repository; availability and production usage metrics were not audited.',
+  },
+  {
+    id: 'nebula', name: 'Nébula Reservas', kicker: 'Scheduling domain logic', category: 'Full-stack', repo: 'AAA-ScheduleSaaS', private: true, status: 'Functional beta · In-memory API',
+    summary: 'Scheduling that understands people, time and constraints.',
+    problem: 'Local businesses need bookings that account for employee skills, shifts, breaks, absences and existing appointments.',
+    architecture: 'A React interface calls a TypeScript domain layer backed by a replaceable in-memory repository. Availability evaluates staff eligibility and assigns by current workload. A Prisma schema describes a future PostgreSQL store with tenant-scoped composite relations.',
+    highlights: ['Skill, shift, absence and overlap validation', 'Workload-aware employee selection', 'Server-resolved employee and tenant scope', 'Tenant-aware Prisma model and domain test suites'],
+    stack: ['React', 'TypeScript', 'Express', 'Prisma schema', 'Vitest'],
+    flow: ['Booking request', 'Tenant scope', 'Staff eligibility', 'Overlap check', 'Assignment'],
+    evidence: [
+      { label: 'Beta scope', path: 'README.md', note: 'Explicitly documents the in-memory API and planned PostgreSQL persistence.' },
+      { label: 'Scheduling rules', path: 'server/dominio/agenda.ts', note: 'Eligibility checks, interval overlap and workload-based employee selection.' },
+      { label: 'Relational schema', path: 'prisma/schema.prisma', note: 'Tenant keys and composite relationships across accounts, staff and appointments.' },
+      { label: 'Dependencies', path: 'package.json', note: 'React, Express, Prisma, date-fns and Vitest.' },
+    ],
+    limitation: 'A functional beta with in-memory persistence and demo authentication. The Prisma model represents planned database persistence, not a deployed multi-tenant production database.',
+  },
+  {
+    id: 'mcp', name: 'Packet Tracer MCP Bridge', kicker: 'Tools for network automation', category: 'Developer tools', repo: 'V3EXTENSION-MCP-FOR-PACKET-TRACER-MCPCREATION-CLAUDE-OR-CODEX', private: true, status: 'Integration prototype · V3',
+    summary: 'A structured bridge between AI tools and network labs.',
+    problem: 'Network automation needs explicit operations and inspectable results when connecting an MCP client to Packet Tracer.',
+    architecture: 'A Python stdio MCP server exposes structured network tools. A threaded HTTP bridge queues operations for a JavaScript Packet Tracer extension, correlates results by operation ID, and handles timeouts. Catalogs describe supported devices, ports, cables and modules.',
+    highlights: ['Structured tools instead of arbitrary JavaScript execution', 'Operation IDs, queued commands and timeout handling', 'Device and cable catalogs for validated inputs', 'Topology inspection, CLI configuration and export operations'],
+    stack: ['Python', 'MCP', 'JavaScript', 'HTTP', 'Packet Tracer'],
+    flow: ['MCP client', 'Python tools', 'HTTP queue', 'PT extension', 'Operation result'],
+    evidence: [
+      { label: 'Tools and limits', path: 'cisco-pt-mcp/README.md', note: 'Documents validated models, bridge operations and current validation limitations.' },
+      { label: 'HTTP bridge', path: 'cisco-pt-mcp/server/http_bridge.py', note: 'Queue endpoints, operation result handling and timeout responses.' },
+      { label: 'Python package', path: 'cisco-pt-mcp/pyproject.toml', note: 'Python 3.11+ package exposing a stdio server entry point.' },
+    ],
+    limitation: 'Integration prototype. The README reports basic topology validation and device-dependent CLI capture. This is not a claim of universal Packet Tracer support.',
+  },
+];
+
+export const repoUrl = (p: Project) => `https://github.com/pabloevv/${p.repo}`;
