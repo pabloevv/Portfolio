@@ -33,9 +33,11 @@ The navigation includes an English/Spanish toggle. It translates all sections an
 
 ## CV
 
-Place your approved PDF at `public/cv/Pablo_Valenciano_CV.pdf`, then rebuild. Download links use `import.meta.env.BASE_URL` and the `download` attribute. While the file is missing, the CTA shows an email-request fallback instead of downloading a broken or invented PDF. Restart the dev server after adding it, since availability is defined at startup/build time.
+The supplied Spanish ATS CV (week of 7 December 2026) is included at `public/cv/Pablo_Valenciano_CV.pdf`. Replace that file and rebuild when updating the CV. Download links use `import.meta.env.BASE_URL` and the `download` attribute. While the file is missing, the CTA shows an email-request fallback instead of downloading a broken or invented PDF. Restart the dev server after adding it, since availability is defined at startup/build time.
 
 ## Netlify
+
+Production site: https://portfoliopablovalenciano.netlify.app/
 
 1. Import this source repository into Netlify.
 2. `netlify.toml` supplies `npm run build`, `dist`, Node 22, security headers and immutable asset caching.
@@ -66,7 +68,9 @@ Clear or update those variables before a Netlify/root build. `.env.example` docu
 
 Fonts are self-hosted WOFF2 with `font-display: swap`, so no third-party font connection or preconnect is needed. The app uses named Tabler imports, lazy detail/background chunks, a React vendor chunk, fixed diagram aspect ratios, semantic landmarks, a skip link, labeled controls, native modal focus management and reduced-motion overrides.
 
-Lighthouse 95+ is a target, not a measured result. Browser preview and native browser automation were unavailable in the implementation session; responsive visual QA, runtime keyboard interaction and Lighthouse measurement remain to be performed in a browser. TypeScript/build, static asset/path checks and palette contrast calculations are documented in `VALIDATION.md`.
+At widths up to 600px, a dedicated phone layout uses stacked primary actions, fixed Work/Experience/Contact shortcuts, vertical retrieval diagrams, larger touch targets and full-screen project dialogs. The decorative hero diagram is omitted on phones. Shared React content and CSS media queries adapt immediately when the viewport changes; no device detection or separate mobile URL is needed. Wider screens retain the original layout.
+
+Headless Chromium checks cover English and Spanish at 320–1440px, project dialogs, filters, navigation, theme persistence and the CV download. See `VALIDATION.md`. Lighthouse 95+ remains a target, not a measured result.
 
 Social sharing uses `public/social-card.png` (1200×630), generated from the same identity and palette. `scripts/create-social-card.ps1` regenerates it on Windows using System.Drawing.
 

@@ -23,3 +23,15 @@ The browser controller returned no available browsers; creating an in-app tab fa
 No CV PDF was supplied. Download controls intentionally show an email request fallback. Add the approved file at `public/cv/Pablo_Valenciano_CV.pdf` and rebuild to enable downloads.
 
 These checks were completed on the local implementation before its GitHub upload. Original project test suites, APIs and live services were not executed. Source inspection supports the case-study copy, not a claim that every upstream project is production-ready.
+
+
+## Smartphone update — 7 December 2026
+
+- Production build and TypeScript checks passed with Node 24.22.3 (Netlify remains configured for Node 22).
+- Real headless Chromium checked English and Spanish at 320, 360, 390, 430, 540, 600, 700, 800, 1024 and 1440 CSS pixels. No page or project-dialog horizontal overflow and no JavaScript page errors were detected.
+- Phone navigation visibility, menu link dismissal, both project-dialog views and Escape dismissal passed at those widths.
+- Phone page and full-screen case-study screenshots at 390px were visually reviewed.
+- Additional interaction checks covered project filtering, blocked retrieval scenario, persisted theme, PDF download, menu Escape/focus return, 844×390 landscape and dialog focus restoration.
+- The supplied Spanish ATS CV is included and returns a valid PDF; download links are enabled.
+
+The earlier verification limits above describe the original implementation session. This update adds desktop Chromium browser evidence; physical iOS/Android devices and Lighthouse scores have not been measured.

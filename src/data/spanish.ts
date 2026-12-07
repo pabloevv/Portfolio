@@ -1,4 +1,5 @@
 export const spanish: Record<string, string> = {
+  "Mobile shortcuts": "Accesos rápidos",
   'ICE institutional logo': 'Logotipo institucional del ICE',
   'Portrait of Pablo Valenciano': 'Foto de perfil de Pablo Valenciano',
   'Skip to content': 'Saltar al contenido', 'Pablo Valenciano home': 'Inicio de Pablo Valenciano', 'Main navigation': 'Navegación principal',
